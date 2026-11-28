@@ -672,24 +672,29 @@ a {
   }
 
   .hero {
-    min-height: 720px;
-    min-height: 92svh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
   }
 
   .hero-photo {
-    background-position: 54% top;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    background-position: center;
+    background-size: cover;
     background-attachment: scroll;
   }
 
   .hero-shade {
-    background:
-      linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.04) 92%),
-      linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent);
+    display: none;
   }
 
   .hero-content {
     width: 92%;
-    padding: 0 0 7rem;
+    padding: 2rem 0 4rem;
   }
 
   .hero h1 {
