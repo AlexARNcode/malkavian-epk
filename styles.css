@@ -678,6 +678,7 @@ a {
 
   .hero-photo {
     background-position: 54% top;
+    background-attachment: scroll;
   }
 
   .hero-shade {
