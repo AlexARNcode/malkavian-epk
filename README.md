@@ -15,9 +15,9 @@ Then open [http://localhost:8000](http://localhost:8000). The site has no build 
 
 ## Press-kit downloads
 
-Download a complete French or English ZIP pack from the **Downloads** section. On the next build, each pack will contain its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.
+Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.
 
-The press-kit PDFs include the bio, full concert list, and clickable Bandcamp/YouTube previews. When ready to publish, regenerate the PDFs and ZIP packs with:
+The press-kit PDFs include the bio, full concert list, and clickable Bandcamp/YouTube previews. To regenerate the PDFs and ZIP packs after updating the site:
 
 ```sh
 sh scripts/build-press-kits.sh
@@ -31,13 +31,4 @@ The technical rider is available in [French](fiche-technique.html) and [English]
 
 In the repository's **Settings → Pages**, choose **Deploy from a branch**, select the branch and `/ (root)` folder containing this site, and save. `index.html` is the entry point.
 
-## Before publishing
-
-- Review the French and English biography, track list, and show dates before publishing.
-- Verify the embedded DELUSION Bandcamp player and album link.
-- Verify the listed concert dates and add ticket links where available.
-- Verify the booking/press address (`malkavian.booking@gmail.com`) and add official social URLs.
-- The contact section has a direct email link and lists social platforms; it has no message form.
-- Update the page title/description if you want different public-facing wording.
-
-The supplied band photo and both logo files are in `assets/`. The isolated mark in the header is a transparent PNG made from the newly supplied small logo; the original wordmark is preserved as a separate press download. The browser tab uses a separate dark-backed favicon for contrast.
+The supplied band photo and both logo files are in `assets/`. The isolated mark in the header is a transparent PNG made from the supplied small logo; the original wordmark is preserved as a separate press download. The browser tab uses a separate dark-backed favicon for contrast.
