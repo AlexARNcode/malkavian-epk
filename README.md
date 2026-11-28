@@ -26,9 +26,3 @@ sh scripts/build-press-kits.sh
 This requires Google Chrome or Chromium and the `zip` utility on your `PATH`. Set `CHROME` to the browser executable if it has a different name.
 
 The technical rider is available in [French](fiche-technique.html) and [English](technical-rider.html); both are also linked from the EPK downloads section.
-
-## Publish with GitHub Pages
-
-In the repository's **Settings → Pages**, choose **Deploy from a branch**, select the branch and `/ (root)` folder containing this site, and save. `index.html` is the entry point.
-
-The supplied band photo and both logo files are in `assets/`. The isolated mark in the header is a transparent PNG made from the supplied small logo; the original wordmark is preserved as a separate press download. The browser tab uses a separate dark-backed favicon for contrast.
