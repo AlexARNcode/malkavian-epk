@@ -1,0 +1,130 @@
+const translations = {
+  fr: {
+    pageTitle: "Malkavian — Dossier de presse",
+    metaDescription: "Malkavian — Death/Thrash Metal. Dossier de presse.",
+    skipLink: "Aller au contenu",
+    homeLink: "Accueil Malkavian",
+    markAlt: "Emblème Malkavian",
+    bandLogoAlt: "Logo Malkavian",
+    bandPhotoAlt: "Photo du groupe Malkavian",
+    bandLocation: "NANTES (FR)",
+    languageLabel: "Choix de la langue",
+    genre: "Death/Thrash Metal",
+    epk: "Dossier de presse",
+    aboutLabel: "01 / À propos",
+    aboutHeading: "Bio",
+    aboutLead: "Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.",
+    aboutBio: "Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.",
+    mediaLabel: "02 / Média",
+    mediaHeading: "Écouter et regarder",
+    bandcampPlayerLabel: "Lecteur Bandcamp et liste des titres",
+    videoTitle1: "Vidéo Malkavian 1",
+    videoTitle2: "Vidéo Malkavian 2",
+    videoTitle3: "Vidéo Malkavian 3 — à partir de 0:52",
+    showsLabel: "03 / Sur scène",
+    showsHeading: "Shows",
+    coldCrashRelease: "Release party",
+    altarStage: "Scène Altar",
+    downloadsLabel: "04 / Ressources",
+    downloadsHeading: "Télécharger",
+    downloadPacksHeading: "Pack complet (ZIP)",
+    individualFilesHeading: "À l’unité",
+    downloadPack: "Télécharger le pack",
+    downloadPressKit: "Dossier de presse PDF",
+    techRider: "Fiche technique",
+    wordmarkDownload: "Logo original",
+    markDownload: "Emblème transparent",
+    photoDownload: "Photo du groupe",
+    contactLabel: "05 / Contact",
+    socialLinksLabel: "Réseaux officiels",
+    socialPlatformsLabel: "Réseaux sociaux Malkavian",
+    backToTop: "Retour en haut"
+  },
+  en: {
+    pageTitle: "Malkavian — Press kit",
+    metaDescription: "Malkavian — death/thrash metal. Press kit.",
+    skipLink: "Skip to content",
+    homeLink: "Malkavian home",
+    markAlt: "Malkavian emblem",
+    bandLogoAlt: "Malkavian logo",
+    bandPhotoAlt: "Malkavian band portrait",
+    bandLocation: "NANTES (FR)",
+    languageLabel: "Choose language",
+    genre: "Death/Thrash Metal",
+    epk: "Press kit",
+    aboutLabel: "01 / About",
+    aboutHeading: "Bio",
+    aboutLead: "Malkavian's sound has evolved from intricate modern Thrash into a blend of Death and Black influences, while staying true to its Thrash and HxC roots. This evolution gives rise to an oppressive, mournful, and rage-filled sonic world.",
+    aboutBio: "Following The Worshipping Mass and Annihilating the Shades, two albums that took Malkavian to Hellfest in 2015 and 2018, the band played numerous shows and released the EP Splattering the Wall. Malkavian later reinvented themselves with DELUSION, their third album, released in 2025 via L’Ordalie Noire. Since then, the band has brought the album to the stage.",
+    mediaLabel: "02 / Media",
+    mediaHeading: "Listen & watch",
+    bandcampPlayerLabel: "Bandcamp player and tracklist",
+    videoTitle1: "Malkavian video 1",
+    videoTitle2: "Malkavian video 2",
+    videoTitle3: "Malkavian video 3 — starts at 0:52",
+    showsLabel: "03 / On stage",
+    showsHeading: "Live dates",
+    coldCrashRelease: "Album release show",
+    altarStage: "Altar Stage",
+    downloadsLabel: "04 / Resources",
+    downloadsHeading: "Downloads",
+    downloadPacksHeading: "Complete pack (ZIP)",
+    individualFilesHeading: "Individual files",
+    downloadPack: "Download the pack",
+    downloadPressKit: "Press kit PDF",
+    techRider: "Technical rider",
+    wordmarkDownload: "Original wordmark",
+    markDownload: "Transparent band mark",
+    photoDownload: "Band photo",
+    contactLabel: "05 / Contact",
+    socialLinksLabel: "Official socials",
+    socialPlatformsLabel: "Malkavian social media",
+    backToTop: "Back to top"
+  }
+};
+
+const languageButtons = document.querySelectorAll("[data-language]");
+const translatableElements = document.querySelectorAll("[data-i18n]");
+const localizedDownloadElements = document.querySelectorAll("[data-download-language]");
+
+function setLanguage(language) {
+  const copy = translations[language];
+  document.documentElement.lang = language;
+
+  for (const element of localizedDownloadElements) {
+    element.hidden = element.dataset.downloadLanguage !== language;
+  }
+
+  for (const element of translatableElements) {
+    const value = copy[element.dataset.i18n];
+    const attribute = element.dataset.i18nAttribute;
+
+    if (attribute) {
+      element.setAttribute(attribute, value);
+    } else if (element.tagName === "META") {
+      element.setAttribute("content", value);
+    } else {
+      element.textContent = value;
+    }
+  }
+
+  for (const element of document.querySelectorAll("[data-show-date]")) {
+    const date = new Date(`${element.dateTime}T00:00:00Z`);
+    element.textContent = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-US", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(date);
+  }
+
+  for (const button of languageButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+}
+
+for (const button of languageButtons) {
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+}
+
+setLanguage("fr");

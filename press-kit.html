@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Malkavian — Dossier de presse</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        color-scheme: dark;
+        --ink: #11110f;
+        --paper: #e9e7df;
+        --muted: #aaa79e;
+        --red: #b25341;
+        --rule: rgba(233, 231, 223, 0.25);
+        --sans: Arial, Helvetica, sans-serif;
+        --mono: "Courier New", monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+      }
+
+      body {
+        background: var(--ink);
+        color: var(--paper);
+        font-family: var(--sans);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--red);
+        text-underline-offset: 2px;
+      }
+
+      .sheet {
+        display: flex;
+        width: 210mm;
+        height: 297mm;
+        flex-direction: column;
+        padding: 0 10mm 7mm;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      .topline {
+        display: flex;
+        height: 10mm;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 7.5pt;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .topline span {
+        color: var(--muted);
+      }
+
+      .topline-brand {
+        display: flex;
+        align-items: center;
+        gap: 2mm;
+      }
+
+      .topline-brand img {
+        width: 7mm;
+        height: 7mm;
+        object-fit: contain;
+      }
+
+      .hero {
+        position: relative;
+        height: 61mm;
+        flex: 0 0 auto;
+        margin-inline: -10mm;
+        overflow: hidden;
+        background: var(--ink);
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.08) 80%),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent),
+          url("assets/malkavian-band.jpg") center top / cover no-repeat;
+        content: "";
+        filter: grayscale(1);
+      }
+
+      .hero img {
+        position: absolute;
+        z-index: 1;
+        top: 5mm;
+        left: 10mm;
+        width: 115mm;
+        max-height: 36mm;
+        object-fit: contain;
+        object-position: left center;
+      }
+
+      .hero-copy {
+        position: absolute;
+        z-index: 1;
+        right: 10mm;
+        bottom: 6mm;
+        left: 10mm;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 8pt;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero-copy p {
+        margin: 0;
+      }
+
+      .hero-copy p:first-child {
+        color: var(--red);
+      }
+
+      .facts {
+        display: flex;
+        min-height: 19mm;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8mm;
+        border-bottom: 0.5mm solid var(--paper);
+      }
+
+      .facts p {
+        margin: 0;
+      }
+
+      .album-name {
+        font-size: 18pt;
+        font-weight: 700;
+        letter-spacing: -0.06em;
+      }
+
+      .album-details {
+        margin-top: 1mm !important;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 7pt;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .facts-label {
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 7pt;
+        letter-spacing: 0.1em;
+        text-align: right;
+        text-transform: uppercase;
+      }
+
+      .columns {
+        display: grid;
+        min-height: 0;
+        flex: 0 0 143mm;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 8mm;
+        padding-top: 6mm;
+      }
+
+      .columns h2 {
+        margin: 0 0 3mm;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 8pt;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .bio p {
+        margin: 0 0 4mm;
+        font-size: 9pt;
+        line-height: 1.4;
+      }
+
+      .shows-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .show-row {
+        display: grid;
+        grid-template-columns: 28mm minmax(0, 1fr);
+        gap: 1mm 2mm;
+        padding: 1.15mm 0;
+        border-top: 0.25mm solid var(--rule);
+        font-size: 7.1pt;
+        line-height: 1.15;
+      }
+
+      .show-date {
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 6.4pt;
+        text-transform: uppercase;
+      }
+
+      .show-name {
+        font-weight: 700;
+      }
+
+      .show-place {
+        grid-column: 2;
+        color: var(--muted);
+      }
+
+      .media-preview {
+        height: 41mm;
+        flex: 0 0 41mm;
+        padding-top: 2.5mm;
+        border-top: 0.5mm solid var(--paper);
+      }
+
+      .media-preview h2 {
+        margin: 0 0 1.5mm;
+        color: var(--red);
+        font-family: var(--mono);
+        font-size: 7.5pt;
+        font-weight: 400;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3mm;
+      }
+
+      .media-card {
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .media-thumb {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        background: #080808;
+        aspect-ratio: 16 / 9;
+      }
+
+      .media-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .media-card--album .media-thumb img {
+        object-fit: contain;
+      }
+
+      .play-badge {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: grid;
+        width: 8mm;
+        height: 8mm;
+        place-items: center;
+        transform: translate(-50%, -50%);
+        border: 0.35mm solid rgba(233, 231, 223, 0.85);
+        border-radius: 50%;
+        background: rgba(17, 17, 15, 0.72);
+      }
+
+      .play-badge::before {
+        width: 0;
+        height: 0;
+        margin-left: 0.5mm;
+        border-top: 1.5mm solid transparent;
+        border-bottom: 1.5mm solid transparent;
+        border-left: 2mm solid var(--paper);
+        content: "";
+      }
+
+      .media-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 1mm;
+        padding-top: 1mm;
+        font-family: var(--mono);
+        font-size: 5.8pt;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .media-caption span:last-child {
+        color: var(--muted);
+        text-align: right;
+      }
+
+      .footer {
+        display: flex;
+        min-height: 13mm;
+        flex: 0 0 13mm;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5mm;
+        border-top: 0.5mm solid var(--paper);
+        font-family: var(--mono);
+        font-size: 7pt;
+        letter-spacing: 0.02em;
+      }
+
+      .footer-label {
+        flex: 0 0 auto;
+        color: var(--red);
+        text-transform: uppercase;
+      }
+
+      .contact-note {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.4;
+        text-align: right;
+      }
+
+      @media screen {
+        body {
+          margin: 12mm auto;
+          box-shadow: 0 4mm 18mm rgba(0, 0, 0, 0.45);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="topline">
+        <div class="topline-brand">
+          <img src="assets/malkavian-mark.png" alt="">
+          <strong data-i18n="pressKitTitle">Dossier de presse</strong>
+        </div>
+        <span>Nantes, France</span>
+      </header>
+
+      <section class="hero" aria-label="Malkavian">
+        <img src="assets/malkavian-logo.png" alt="Malkavian">
+        <div class="hero-copy">
+          <p>Death/Thrash Metal</p>
+          <p>Nantes (FR)</p>
+        </div>
+      </section>
+
+      <section class="facts">
+        <div>
+          <p class="album-name">DELUSION</p>
+          <p class="album-details" data-i18n="albumDetails">Troisième album · 2025 · L’Ordalie Noire</p>
+        </div>
+        <p class="facts-label" data-i18n="pressKitLabel">Dossier de presse</p>
+      </section>
+
+      <div class="columns">
+        <section class="bio">
+          <h2 data-i18n="bioHeading">Bio</h2>
+          <p data-i18n="aboutLead">Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.</p>
+          <p data-i18n="aboutBio">Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.</p>
+        </section>
+
+        <section class="shows">
+          <h2 data-i18n="showsHeading">Shows</h2>
+          <ul class="shows-list">
+            <li class="show-row"><time class="show-date" datetime="2026-11-26" data-show-date>26 nov. 2026</time><span class="show-name">AK Shelter</span><span class="show-place">Nantes</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-11-25" data-show-date>25 nov. 2026</time><span class="show-name">Brewklyn</span><span class="show-place">Rennes</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-11-24" data-show-date>24 nov. 2026</time><span class="show-name">Pitdog</span><span class="show-place">Lorient</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-10-23" data-show-date>23 oct. 2026</time><span class="show-name">Destrock Fest</span><span class="show-place">Brest (Guilers)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-09-22" data-show-date>22 sept. 2026</time><span class="show-name">Omega Sound Fest</span><span class="show-place">Angers (Mûrs-Érigné)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-08-21" data-show-date>21 août 2026</time><span class="show-name">Barbeuk Metal Fest</span><span class="show-place">Nantes (Orée d’Anjou)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-02-27" data-show-date>27 févr. 2026</time><span class="show-name">Destrock Winter Fest</span><span class="show-place">Brest</span></li>
+            <li class="show-row"><time class="show-date" datetime="2026-02-20" data-show-date>20 févr. 2026</time><span class="show-name">Amarok Metal Fest</span><span class="show-place">Nantes (Gétigné)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2025-09-19" data-show-date>19 sept. 2025</time><span class="show-name">Omega Fest Warmup</span><span class="show-place">Nantes</span></li>
+            <li class="show-row"><time class="show-date" datetime="2025-02-18" data-show-date>18 févr. 2025</time><span class="show-name">Cold Crash</span><span class="show-place">Nantes (Rezé) · <span data-i18n="coldCrashRelease">Release party</span></span></li>
+            <li class="show-row"><time class="show-date" datetime="2024-09-17" data-show-date>17 sept. 2024</time><span class="show-name">Muscadeath</span><span class="show-place">Nantes (Vallet)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2024-04-16" data-show-date>16 avr. 2024</time><span class="show-name">Dropkick</span><span class="show-place">Orléans</span></li>
+            <li class="show-row"><time class="show-date" datetime="2023-10-15" data-show-date>15 oct. 2023</time><span class="show-name">Forest in Blood</span><span class="show-place">Nantes (Le Ferrailleur)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2022-12-14" data-show-date>14 déc. 2022</time><span class="show-name">Nantes Metal Fest</span><span class="show-place">Nantes (Le Ferrailleur)</span></li>
+            <li class="show-row"><time class="show-date" datetime="2018-06-13" data-show-date>13 juin 2018</time><span class="show-name">Hellfest</span><span class="show-place">Nantes (Clisson) · <span data-i18n="altarStage">Scène Altar</span></span></li>
+            <li class="show-row"><time class="show-date" datetime="2011-08-12" data-show-date>12 août 2011</time><span class="show-name">Motocultor</span><span class="show-place">Vannes (Saint-Nolff)</span></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="media-preview">
+        <h2 data-i18n="mediaHeading">Écouter et regarder</h2>
+        <div class="preview-grid">
+          <a class="media-card media-card--album" href="https://malkavian.bandcamp.com/album/delusion">
+            <span class="media-thumb">
+              <img src="assets/delusion-cover.jpg" alt="">
+              <span class="play-badge" aria-hidden="true"></span>
+            </span>
+            <span class="media-caption"><strong>DELUSION</strong><span>Bandcamp · Album</span></span>
+          </a>
+          <a class="media-card" href="https://youtu.be/G0R7B3wc_5I">
+            <span class="media-thumb">
+              <img src="assets/malkavian-video-01.jpg" alt="">
+              <span class="play-badge" aria-hidden="true"></span>
+            </span>
+            <span class="media-caption"><strong data-i18n="mediaVideo1">Vidéo 01</strong><span>YouTube</span></span>
+          </a>
+          <a class="media-card" href="https://youtu.be/ELs628sWFyY">
+            <span class="media-thumb">
+              <img src="assets/malkavian-video-02.jpg" alt="">
+              <span class="play-badge" aria-hidden="true"></span>
+            </span>
+            <span class="media-caption"><strong data-i18n="mediaVideo2">Vidéo 02</strong><span>YouTube</span></span>
+          </a>
+          <a class="media-card" href="https://youtu.be/XVVZHQoTaXw?t=52">
+            <span class="media-thumb">
+              <img src="assets/malkavian-video-03.jpg" alt="">
+              <span class="play-badge" aria-hidden="true"></span>
+            </span>
+            <span class="media-caption"><strong data-i18n="mediaVideo3">Vidéo 03</strong><span>YouTube · 0:52</span></span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="footer-label" data-i18n="contactLabel">Contact</span>
+        <p class="contact-note">
+          <span data-i18n="contactLine">Presse / booking : contact à ajouter</span><br>
+          <span data-i18n="socialLine">Réseaux officiels : Instagram, Facebook, YouTube, Spotify — liens à ajouter</span>
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      const translations = {
+        fr: {
+          pressKitTitle: "Dossier de presse",
+          albumDetails: "Troisième album · 2025 · L’Ordalie Noire",
+          pressKitLabel: "Dossier de presse",
+          bioHeading: "Bio",
+          aboutLead: "Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.",
+          aboutBio: "Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.",
+          showsHeading: "Shows",
+          coldCrashRelease: "Release party",
+          altarStage: "Scène Altar",
+          mediaHeading: "Écouter et regarder",
+          mediaVideo1: "Vidéo 01",
+          mediaVideo2: "Vidéo 02",
+          mediaVideo3: "Vidéo 03",
+          contactLabel: "Contact",
+          contactLine: "Presse / booking : contact à ajouter",
+          socialLine: "Réseaux officiels : Instagram, Facebook, YouTube, Spotify — liens à ajouter"
+        },
+        en: {
+          pressKitTitle: "Press kit",
+          albumDetails: "Third album · 2025 · L’Ordalie Noire",
+          pressKitLabel: "Electronic press kit",
+          bioHeading: "Bio",
+          aboutLead: "Malkavian's sound has evolved from intricate modern Thrash into a blend of Death and Black influences, while staying true to its Thrash and HxC roots. This evolution gives rise to an oppressive, mournful, and rage-filled sonic world.",
+          aboutBio: "Following The Worshipping Mass and Annihilating the Shades, two albums that took Malkavian to Hellfest in 2015 and 2018, the band played numerous shows and released the EP Splattering the Wall. Malkavian later reinvented themselves with DELUSION, their third album, released in 2025 via L’Ordalie Noire. Since then, the band has brought the album to the stage.",
+          showsHeading: "Live dates",
+          coldCrashRelease: "Album release show",
+          altarStage: "Altar Stage",
+          mediaHeading: "Listen & watch",
+          mediaVideo1: "Video 01",
+          mediaVideo2: "Video 02",
+          mediaVideo3: "Video 03",
+          contactLabel: "Contact",
+          contactLine: "Press / booking: contact details to add",
+          socialLine: "Official socials: Instagram, Facebook, YouTube, Spotify — links to add"
+        }
+      };
+
+      const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
+      document.documentElement.lang = lang;
+      document.title = `Malkavian — ${translations[lang].pressKitTitle}`;
+
+      for (const element of document.querySelectorAll("[data-i18n]")) {
+        element.textContent = translations[lang][element.dataset.i18n];
+      }
+
+      for (const element of document.querySelectorAll("[data-show-date]")) {
+        const date = new Date(`${element.dateTime}T00:00:00Z`);
+        element.textContent = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-US", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC"
+        }).format(date);
+      }
+    </script>
+  </body>
+</html>

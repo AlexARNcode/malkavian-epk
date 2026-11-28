@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc">
+  <title id="title">Malkavian — plan de scène</title>
+  <desc id="desc">Disposition des cinq musiciens, du rack 4U à droite de la batterie, des trois têtes d’ampli et baffles, de quatre retours et de micros pour les guitaristes et le chant.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #171715; }
+      .title { font-size: 28px; font-weight: 700; letter-spacing: 2px; }
+      .meta { font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+      .direction { font-size: 20px; font-weight: 700; letter-spacing: 1.8px; }
+      .role { font-size: 21px; font-weight: 700; letter-spacing: 1px; }
+      .name { font-size: 24px; font-weight: 700; }
+      .drummer-name { font-size: 20px; }
+      .badge-text { fill: #fff; }
+      .monitor-body { fill: #fff; stroke: #171715; stroke-width: 2; }
+      .monitor-face { fill: #171715; }
+      .equipment { fill: #fff; stroke: #171715; stroke-width: 2; }
+      .speaker { fill: none; stroke: #171715; stroke-width: 2; }
+      .equipment-label { font-size: 15px; font-weight: 700; letter-spacing: 1px; }
+      .backline-label { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+      .mic-line { fill: none; stroke: #171715; stroke-width: 2; stroke-linecap: round; }
+      .mic-head { fill: #fff; stroke: #171715; stroke-width: 2; }
+      .stage { fill: #f3f2ee; stroke: #171715; stroke-width: 2; }
+      .station { fill: #fff; stroke: #171715; stroke-width: 1.5; }
+      .rule { stroke: #aaa79f; stroke-width: 1; }
+      .icon { fill: #171715; }
+      .accent { fill: #b25341; }
+    </style>
+  </defs>
+  <rect width="1200" height="660" fill="#fff"/>
+  <text x="54" y="46" class="title">MALKAVIAN</text>
+  <text x="1146" y="44" class="meta" text-anchor="end">PLAN DE SCÈNE · 4 RETOURS</text>
+  <line x1="54" y1="66" x2="1146" y2="66" class="accent" stroke="#b25341" stroke-width="4"/>
+
+  <rect x="54" y="92" width="1092" height="510" rx="6" class="stage"/>
+  <text x="600" y="126" class="direction" text-anchor="middle">FOND DE SCÈNE</text>
+  <line x1="84" y1="144" x2="1116" y2="144" class="rule"/>
+
+  <g>
+    <rect x="98" y="174" width="140" height="25" rx="3" class="equipment"/>
+    <circle cx="116" cy="186" r="3" class="icon"/><circle cx="129" cy="186" r="3" class="icon"/>
+    <circle cx="142" cy="186" r="3" class="icon"/>
+    <text x="188" y="191" class="equipment-label" text-anchor="middle">TÊTE</text>
+    <rect x="84" y="203" width="168" height="76" rx="4" class="equipment"/>
+    <circle cx="132" cy="234" r="17" class="speaker"/>
+    <circle cx="204" cy="234" r="17" class="speaker"/>
+    <text x="168" y="271" class="equipment-label" text-anchor="middle">BAFFLE</text>
+    <text x="168" y="306" class="backline-label" text-anchor="middle">GUITARE 1</text>
+  </g>
+
+  <g>
+    <rect x="762" y="168" width="36" height="58" rx="4" class="equipment"/>
+    <rect x="767" y="174" width="26" height="9" rx="2" class="equipment"/>
+    <rect x="767" y="186" width="26" height="9" rx="2" class="equipment"/>
+    <rect x="767" y="198" width="26" height="9" rx="2" class="equipment"/>
+    <rect x="767" y="210" width="26" height="7" rx="2" class="equipment"/>
+    <text x="780" y="244" class="backline-label" text-anchor="middle">RACK 4U</text>
+  </g>
+
+  <rect x="470" y="168" width="260" height="188" rx="5" class="station"/>
+  <circle cx="600" cy="208" r="22" fill="none" stroke="#171715" stroke-width="3"/>
+  <circle cx="568" cy="240" r="16" fill="none" stroke="#171715" stroke-width="3"/>
+  <circle cx="632" cy="240" r="16" fill="none" stroke="#171715" stroke-width="3"/>
+  <circle cx="600" cy="264" r="29" class="icon"/>
+  <circle cx="600" cy="264" r="20" fill="#fff"/>
+  <text x="600" y="315" class="name drummer-name" text-anchor="middle">MARTIN</text>
+  <text x="600" y="341" class="role" text-anchor="middle">BATTERIE / SAMPLES</text>
+
+  <g>
+    <rect x="843" y="174" width="104" height="25" rx="3" class="equipment"/>
+    <circle cx="856" cy="186" r="3" class="icon"/><circle cx="869" cy="186" r="3" class="icon"/>
+    <circle cx="882" cy="186" r="3" class="icon"/>
+    <text x="914" y="191" class="equipment-label" text-anchor="middle">TÊTE</text>
+    <rect x="835" y="203" width="120" height="87" rx="4" class="equipment"/>
+    <circle cx="865" cy="229" r="11" class="speaker"/><circle cx="925" cy="229" r="11" class="speaker"/>
+    <circle cx="865" cy="257" r="11" class="speaker"/><circle cx="925" cy="257" r="11" class="speaker"/>
+    <text x="895" y="284" class="equipment-label" text-anchor="middle">BAFFLE</text>
+    <text x="895" y="316" class="backline-label" text-anchor="middle">BASSE</text>
+  </g>
+
+  <g>
+    <rect x="992" y="174" width="116" height="25" rx="3" class="equipment"/>
+    <circle cx="1006" cy="186" r="3" class="icon"/><circle cx="1019" cy="186" r="3" class="icon"/>
+    <circle cx="1032" cy="186" r="3" class="icon"/>
+    <text x="1068" y="191" class="equipment-label" text-anchor="middle">TÊTE</text>
+    <rect x="980" y="203" width="140" height="76" rx="4" class="equipment"/>
+    <circle cx="1015" cy="234" r="17" class="speaker"/>
+    <circle cx="1085" cy="234" r="17" class="speaker"/>
+    <text x="1050" y="271" class="equipment-label" text-anchor="middle">BAFFLE</text>
+    <text x="1050" y="306" class="backline-label" text-anchor="middle">GUITARE 2</text>
+  </g>
+
+  <g>
+    <rect x="78" y="398" width="236" height="132" rx="5" class="station"/>
+    <circle cx="196" cy="435" r="22" class="icon"/>
+    <text x="196" y="441" class="badge-text" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">G1</text>
+    <text x="196" y="481" class="role" text-anchor="middle">GUITARE 1</text>
+    <text x="196" y="509" class="name" text-anchor="middle">NICOLAS</text>
+    <g transform="translate(292 500)">
+      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
+      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+    </g>
+  </g>
+  <g>
+    <rect x="352" y="398" width="236" height="132" rx="5" class="station"/>
+    <circle cx="470" cy="435" r="22" class="icon"/>
+    <path d="M470 422v25m-8-23a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="470" y="481" class="role" text-anchor="middle">CHANT</text>
+    <text x="470" y="509" class="name" text-anchor="middle">ROMARIC</text>
+    <g transform="translate(566 500)">
+      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
+      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+    </g>
+  </g>
+  <g>
+    <rect x="626" y="398" width="236" height="132" rx="5" class="station"/>
+    <circle cx="744" cy="435" r="22" class="icon"/>
+    <text x="744" y="441" class="badge-text" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">B</text>
+    <text x="744" y="481" class="role" text-anchor="middle">BASSE</text>
+    <text x="744" y="509" class="name" text-anchor="middle">FLORIAN</text>
+  </g>
+  <g>
+    <rect x="900" y="398" width="236" height="132" rx="5" class="station"/>
+    <circle cx="1018" cy="435" r="22" class="icon"/>
+    <text x="1018" y="441" class="badge-text" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">G2</text>
+    <text x="1018" y="481" class="role" text-anchor="middle">GUITARE 2</text>
+    <text x="1018" y="509" class="name" text-anchor="middle">ALEXANDRE</text>
+    <g transform="translate(1110 500)">
+      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
+      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+    </g>
+  </g>
+
+  <g transform="translate(196 549)">
+    <path d="M-30 10H30L21-11H-21Z" class="monitor-body"/>
+    <path d="M-17 1H17L12-7H-12Z" class="monitor-face"/>
+  </g>
+  <g transform="translate(470 549)">
+    <path d="M-30 10H30L21-11H-21Z" class="monitor-body"/>
+    <path d="M-17 1H17L12-7H-12Z" class="monitor-face"/>
+  </g>
+  <g transform="translate(744 549)">
+    <path d="M-30 10H30L21-11H-21Z" class="monitor-body"/>
+    <path d="M-17 1H17L12-7H-12Z" class="monitor-face"/>
+  </g>
+  <g transform="translate(1018 549)">
+    <path d="M-30 10H30L21-11H-21Z" class="monitor-body"/>
+    <path d="M-17 1H17L12-7H-12Z" class="monitor-face"/>
+  </g>
+  <line x1="84" y1="570" x2="1116" y2="570" class="rule"/>
+  <text x="600" y="590" class="direction" text-anchor="middle">AVANT-SCÈNE</text>
+</svg>

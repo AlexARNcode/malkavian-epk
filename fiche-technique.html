@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MALKAVIAN — Fiche technique</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+    :root {
+      --ink: #11110f;
+      --paper: #e9e7df;
+      --panel: #f0eee8;
+      --accent: #b25341;
+      --muted: #66645d;
+      --line: #c9c6bd;
+      --mono: "DM Mono", "Courier New", monospace;
+      --sans: "Space Grotesk", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #292927;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover { color: var(--accent); }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px max(18px, 4vw);
+      background: var(--ink);
+      color: var(--paper);
+      border-bottom: 1px solid #343430;
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #a7a49a;
+      font: 500 0.68rem/1 var(--mono);
+      letter-spacing: 0.08em;
+    }
+
+    .language-switch a {
+      padding: 5px 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .language-switch a[aria-current="page"] {
+      color: var(--paper);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 0.35em;
+    }
+
+    .language-switch a:hover {
+      color: var(--accent);
+    }
+
+    .toolbar button {
+      border: 1px solid #555550;
+      padding: 9px 12px;
+      background: transparent;
+      color: var(--paper);
+      font: 500 0.62rem/1 var(--mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover,
+    .toolbar button:focus-visible {
+      border-color: var(--accent);
+      color: var(--paper);
+    }
+
+    main {
+      width: min(210mm, calc(100% - 32px));
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 16mm;
+      background: var(--paper);
+      border: 1px solid #3a3a36;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 9mm;
+      padding-bottom: 5mm;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+    }
+
+    header::after {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 24mm;
+      border-bottom: 3px solid var(--accent);
+      content: "";
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 112mm;
+      max-width: 100%;
+      max-height: 28mm;
+      object-fit: contain;
+      object-position: left center;
+      filter: brightness(0);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin-top: 3mm;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-name-fallback {
+      display: none;
+      margin-bottom: 2px;
+      font-family: var(--sans);
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin: 8mm 0 3mm;
+      padding: 0 0 2mm;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+
+    h2::before {
+      width: 2.2mm;
+      height: 2.2mm;
+      flex: 0 0 auto;
+      background: var(--accent);
+      content: "";
+    }
+
+    h3 {
+      margin: 4mm 0 2mm;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5mm;
+    }
+
+    .card {
+      break-inside: avoid;
+      padding: 4mm;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+    }
+
+    .stage-plot figure { margin: 0; }
+    .stage-plot img,
+    .rider-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .rider-figure {
+      margin: 3mm 0;
+      break-inside: avoid;
+    }
+    .stage-plot figcaption,
+    .rider-figure figcaption {
+      margin-top: 2mm;
+      color: var(--muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    li { margin: 1mm 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      break-inside: avoid;
+      font-size: 9pt;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 1.8mm 2mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 8.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) { background: #f6f5f0; }
+
+    .member-table td:first-child,
+    .member-table td:nth-child(2) { font-weight: 700; }
+
+    .input-table td:first-child { width: 43mm; }
+    .input-table td:nth-child(2) { width: 28mm; }
+
+    .microset-table td:first-child { width: 14mm; }
+
+    .note {
+      margin: 3mm 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+
+    @media screen and (max-width: 850px) {
+      main {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 24px clamp(18px, 5vw, 36px) 32px;
+        border: 0;
+        box-shadow: none;
+      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      table { font-size: 8.5pt; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 0; }
+      body {
+        background: #fff;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar { display: none; }
+      main {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        padding: 16mm;
+        background: #fff;
+        color: #000;
+        border: 0;
+        box-shadow: none;
+      }
+      .brand-logo { filter: brightness(0); }
+      .subtitle,
+      h3,
+      .note,
+      .stage-plot figcaption,
+      .rider-figure figcaption,
+      a { color: #000; }
+      h2 {
+        border-bottom-color: #000;
+        color: #000;
+      }
+      h2::before,
+      header::after { background: #000; border-color: #000; }
+      .card {
+        border: 1px solid #000;
+        border-left: 3px solid #000;
+        background: #fff;
+      }
+      th {
+        border-color: #000;
+        background: #fff;
+        color: #000;
+      }
+      td { border-color: #000; }
+      tbody tr:nth-child(even) { background: #f2f2f2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <nav class="language-switch" aria-label="Langue">
+      <a href="fiche-technique.html" aria-current="page">FR</a>
+      <span aria-hidden="true">/</span>
+      <a href="technical-rider.html">EN</a>
+    </nav>
+    <button type="button" onclick="window.print()">Imprimer / PDF</button>
+  </div>
+
+  <main>
+    <header>
+      <div class="brand">
+        <h1>Malkavian — Fiche technique</h1>
+        <img class="brand-logo" src="assets/malkavian-logo-2026.png" alt="Malkavian">
+        <div class="brand-name-fallback">MALKAVIAN</div>
+        <div class="subtitle">Fiche technique / Tech rider</div>
+      </div>
+    </header>
+
+    <h2>Général</h2>
+    <div class="card">
+      <h3>Booking</h3>
+      <strong><a href="mailto:malkavian.booking@gmail.com">malkavian.booking@gmail.com</a></strong>
+    </div>
+
+    <h3>Line-up</h3>
+    <table class="member-table">
+      <thead>
+        <tr><th>Poste</th><th>Musicien</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Batterie / samples</td><td>Martin Dequatremare</td></tr>
+        <tr><td>Basse</td><td>Florian Pesset</td></tr>
+        <tr><td>Guitare 1 + backing vocals</td><td>Nicolas Bel</td></tr>
+        <tr><td>Guitare 2 + backing vocals</td><td>Alexandre Arnout</td></tr>
+        <tr><td>Chant</td><td>Romaric Lamare</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Conditions de production</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Accès et véhicules</h3>
+        <ul><li>Parking proche du lieu pour permettre le déchargement du matériel.</li></ul>
+
+        <h3>Backstage</h3>
+        <ul><li>Salle ou espace clos permettant le stockage sécurisé du matériel.</li></ul>
+
+        <h3>Merchandising</h3>
+        <ul><li>Au moins une table pour l’installation du stand (CD, T-shirts, goodies…).</li></ul>
+      </div>
+      <div>
+        <h3>Catering</h3>
+        <ul>
+          <li>Eau, sodas, bières.</li>
+          <li>Repas chaud ou sandwichs.</li>
+          <li>Pas d’allergie à signaler.</li>
+          <li>5 bouteilles d’eau à laisser sur scène : une par musicien.</li>
+        </ul>
+
+        <h3>Hébergement</h3>
+        <ul><li>Pour les concerts à plus de 50 km de Nantes : hébergement pour 5 personnes, ou budget d’hébergement inclus dans le cachet.</li></ul>
+      </div>
+    </div>
+
+    <h2>Plan de scène</h2>
+    <div class="card stage-plot">
+      <figure>
+        <img src="assets/malkavian-stage-plot-concept-fr.svg" width="1200" height="660" alt="Plan de scène avec Martin à la batterie et aux samples au fond, Nicolas à la guitare 1, Romaric au chant, Florian à la basse et Alexandre à la guitare 2 à l’avant. Rack 4U à droite de la batterie, têtes et baffles, quatre retours et micros pour les guitaristes et le chanteur.">
+      </figure>
+    </div>
+
+    <h2>Spécifications techniques</h2>
+    <div class="grid-2">
+      <div>
+        <h3>Batterie — Martin</h3>
+        <ul>
+          <li>Position : droitier.</li>
+          <li>Kit : Gretsch Blackhawk — 22" × 18" grosse caisse, 16" × 16" tom basse (droit), 13" × 10" tom médium sur grosse caisse, 12" × 9" tom aigu sur stand.</li>
+          <li>Caisse claire Mapex Black Panther Machete 14" × 6,5".</li>
+          <li>2 stands caisse claire, 4 perches, 1 stand droit, 2 stands charleston, 1 siège.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cymbales</h3>
+        <ul>
+          <li>Ride 22" — droite</li>
+          <li>Crash 18" — droite</li>
+          <li>Crash 17" — gauche</li>
+          <li>Splash 10" — centre</li>
+          <li>China 16" — droite</li>
+          <li>Charleston 14" — gauche</li>
+          <li>Charleston 14" — droite</li>
+        </ul>
+        <figure class="rider-figure">
+          <img src="assets/malkavian-drum-layout.png" width="669" height="654" alt="Vue de dessus de la configuration de batterie : grosse caisse 22 × 18, toms, caisse claire, ride 22 pouces, crashes 18 et 17 pouces, splash 10 pouces, china 16 pouces, deux charlestons 14 pouces, tabouret, MacBook Pro, rack 4U, DI trigger et sampler, DMX optionnel.">
+          <figcaption>Disposition de la batterie, des cymbales et des équipements électroniques.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3>Batterie — électroniques et besoins</h3>
+    <div class="grid-2">
+      <div class="card">
+        <ul>
+          <li>Macbook Pro</li>
+          <li>Behringer UMC1820</li>
+          <li>Roland TM-2</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li>2 DI : trigger + sampler</li>
+          <li>1 multiprise</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Guitares et basse</h3>
+    <table>
+      <thead>
+        <tr><th>Musicien</th><th>Matériel apporté</th><th>Besoins</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Guitare 1 — Nicolas</strong></td>
+          <td>Peavey 6505 120 W, pedalboard</td>
+          <td>1 baffle 2×12 ou 4×12 ; 1 retour ; 1 multiprise front-line ; 1 pied de micro + micro pour le backing vocal</td>
+        </tr>
+        <tr>
+          <td><strong>Guitare 2 — Alexandre</strong></td>
+          <td>Tête EVH 5150 III 50 W 6L6, Line 6 Helix LT, Line 6 GLD X16+</td>
+          <td>1 baffle 2×12 ou 4×12 ; 1 retour ; 1 multiprise front-line (2 prises pour le pedalboard) ; 1 pied de micro + micro pour le backing vocal</td>
+        </tr>
+        <tr>
+          <td><strong>Basse — Florian</strong></td>
+          <td>Tête Reidmar 750, Darkglass B7K</td>
+          <td>1 baffle 4×10 ; 1 retour ; 1 multiprise</td>
+        </tr>
+        <tr>
+          <td><strong>Chant — Romaric</strong></td>
+          <td>Sennheiser e935, câble XLR, TC Helicon VoiceTone R1</td>
+          <td>1 retour ; 1 pied de micro droit ; 1 prise pour la pédale de reverb</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Input list</h2>
+    <table class="input-table">
+      <thead>
+        <tr><th>Source</th><th>Micro / DI</th><th>Prises supplémentaires</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Kick out</td><td>Beta 52</td><td rowspan="7">Batterie : samples + PC</td></tr>
+        <tr><td>Snare top</td><td>Beta 57</td></tr>
+        <tr><td>Snare bottom</td><td>Beta 57</td></tr>
+        <tr><td>Hi-hat</td><td>SM81</td></tr>
+        <tr><td>Floor tom</td><td>E904</td></tr>
+        <tr><td>Mid tom</td><td>E904</td></tr>
+        <tr><td>Hi tom</td><td>E904</td></tr>
+        <tr><td>Overhead left</td><td>SM81</td><td rowspan="2"></td></tr>
+        <tr><td>Overhead right</td><td>SM81</td></tr>
+        <tr><td>Basse DI</td><td>DI</td><td rowspan="2">Basse : pedalboard</td></tr>
+        <tr><td>Basse ampli</td><td>MD421</td></tr>
+        <tr><td>Ampli guitare jardin — Nicolas</td><td>E906</td><td rowspan="2">Guitare cour : pedalboard<br>Guitare jardin : pedalboard</td></tr>
+        <tr><td>Ampli guitare cour — Alexandre</td><td>E906</td></tr>
+        <tr><td>Backing jardin — Nicolas</td><td>SM58</td><td></td></tr>
+        <tr><td>Backing cour — Alexandre</td><td>SM58</td><td></td></tr>
+        <tr><td>Chant lead — Romaric</td><td>E935</td><td>Chant lead : pédale de reverb</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Éclairage complémentaire — optionnel</h2>
+    <p>Sur certaines configurations, une partie de l’éclairage est assurée par le groupe avec son propre matériel. Tous les éléments sont reliés par câbles DMX au rack/sampler installé près de la batterie et pilotés depuis celui-ci.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Matériel apporté</h3>
+        <ul>
+          <li>3 strobes LED blanches</li>
+          <li>3 blinders/wash RGBW LED</li>
+          <li>6 câbles DMX — 10 m</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Besoins</h3>
+        <ul><li>6 prises de courant</li></ul>
+      </div>
+    </div>
+    <figure class="card rider-figure">
+      <img src="assets/malkavian-lighting-plan.png" width="1440" height="944" alt="Plan d’éclairage : trois strobes et trois blinders ou wash RGBW répartis autour de la scène, reliés au rack par DMX, avec les prises électriques indiquées.">
+      <figcaption>Plan d’implantation et de raccordement de l’éclairage complémentaire.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
