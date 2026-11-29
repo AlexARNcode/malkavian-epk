@@ -86,7 +86,7 @@
 
       .hero {
         position: relative;
-        height: 61mm;
+        height: 52mm;
         flex: 0 0 auto;
         margin-inline: -10mm;
         overflow: hidden;
@@ -195,7 +195,7 @@
         text-transform: uppercase;
       }
 
-      .bio p {
+      .bio > p {
         margin: 0 0 4mm;
         font-size: 9pt;
         line-height: 1.4;
@@ -323,12 +323,10 @@
       }
 
       .footer {
-        display: flex;
-        min-height: 13mm;
-        flex: 0 0 13mm;
-        align-items: center;
-        justify-content: space-between;
-        gap: 5mm;
+        position: relative;
+        min-height: 17mm;
+        flex: 0 0 auto;
+        padding: 2mm 0;
         border-top: 0.5mm solid var(--paper);
         font-family: var(--mono);
         font-size: 7pt;
@@ -336,7 +334,9 @@
       }
 
       .footer-label {
-        flex: 0 0 auto;
+        position: absolute;
+        top: 2mm;
+        left: 0;
         color: var(--red);
         text-transform: uppercase;
       }
@@ -346,6 +346,45 @@
         color: var(--muted);
         line-height: 1.4;
         text-align: right;
+      }
+
+      .press-section {
+        margin-top: 5mm;
+      }
+
+      .press-quote {
+        margin: 0 0 2mm;
+        padding-left: 2mm;
+        border-left: 0.4mm solid var(--red);
+      }
+
+      .press-quote blockquote {
+        margin: 0;
+        font-size: 9pt;
+        line-height: 1.25;
+      }
+
+      .press-quote figcaption,
+      .press-translation,
+      .press-articles small {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 6.5pt;
+        line-height: 1.25;
+      }
+
+      .press-translation {
+        margin: 1mm 0;
+      }
+
+      .press-articles {
+        margin-top: 2mm;
+        font-size: 7.5pt;
+        line-height: 1.35;
+      }
+
+      .press-articles a {
+        display: block;
       }
 
       @media screen {
@@ -387,6 +426,26 @@
           <h2 data-i18n="bioHeading">Bio</h2>
           <p data-i18n="aboutLead">Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes et mélancoliques, toujours traversées par une violence froide.</p>
           <p data-i18n="aboutBio">Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.</p>
+          <section class="press-section">
+            <h2 data-i18n="coverageHeading">Presse</h2>
+            <figure class="press-quote">
+              <blockquote data-i18n="coverageQuoteMemento">«&nbsp;45 minutes d’émotions variées&nbsp;»</blockquote>
+              <figcaption><a data-coverage="memento" href="https://www.memento-mori-webzine.fr/2025/03/24/malkavian-delusion/"><span data-coverage-source="memento" data-coverage-with-date>Memento Mori · 24.03.2025</span> ↗</a></figcaption>
+            </figure>
+            <figure class="press-quote">
+              <blockquote data-i18n="coverageQuoteMzor">«&nbsp;une identité basée sur l’impact&nbsp;»</blockquote>
+              <figcaption><a data-coverage="mzor" href="https://mzor.fr/malkavian-delusion/"><span data-coverage-source="mzor" data-coverage-with-date>MZOR · 10.09.2026</span> ↗</a></figcaption>
+            </figure>
+            <figure class="press-quote">
+              <blockquote data-i18n="coverageQuoteLive">«&nbsp;une prestation solide, énergique et généreuse&nbsp;»</blockquote>
+              <figcaption><a data-coverage="live" href="https://mzor.fr/malkavian-barbeuk-metal-fest-iv-live-report/"><span data-coverage-source="live" data-coverage-with-date>MZOR · Barbeuk Metal Fest IV · 30.09.2026</span> ↗</a></figcaption>
+            </figure>
+            <p class="press-translation" data-i18n="coverageTranslation" hidden></p>
+            <div class="press-articles">
+              <a data-coverage="coldCrash" href="https://www.memento-mori-webzine.fr/2025/03/22/live-report-malkavian-release-show/"><span data-i18n="coverageColdCrash">Live report · Release show, Cold Crash</span> · <small data-coverage-source="coldCrash" data-coverage-with-date>Memento Mori · 22.03.2025</small> ↗</a>
+              <a data-coverage="interview" href="https://www.memento-mori-webzine.fr/2025/03/22/interview-malkavian/"><span data-i18n="coverageInterview">Interview · Romaric &amp; Nicolas</span> · <small data-coverage-source="interview" data-coverage-with-date>Memento Mori · 22.03.2025</small> ↗</a>
+            </div>
+          </section>
         </section>
 
         <section class="shows">
@@ -437,7 +496,16 @@
           <a data-social="Instagram" href="https://www.instagram.com/malkavian.band/">Instagram</a>,
           <a data-social="Facebook" href="https://www.facebook.com/Malkavianmetalfr">Facebook</a>,
           <a data-social="YouTube" href="https://www.youtube.com/@malkavianmetal">YouTube</a>,
-          <a data-social="Spotify" href="https://open.spotify.com/intl-fr/artist/4CRfLbvnlKTI3XXEAn4TEm">Spotify</a>
+          <a data-social="Spotify" href="https://open.spotify.com/intl-fr/artist/4CRfLbvnlKTI3XXEAn4TEm">Spotify</a>,
+          <a data-social="Bandcamp" href="https://malkavian.bandcamp.com/">Bandcamp</a>,
+          <a data-social="Deezer" href="https://www.deezer.com/artist/317608">Deezer</a><br>
+          <span data-i18n="resourcesLabel">Ressources :</span>
+          <a data-resource="pack" href="https://alexarncode.github.io/malkavian-epk/assets/malkavian-press-kit-fr.zip" data-i18n="downloadPacksHeading">Pack complet (ZIP)</a> ·
+          <a data-resource="rider" href="https://alexarncode.github.io/malkavian-epk/fiche-technique.html" data-i18n="techRider">Fiche technique</a> ·
+          <a href="https://alexarncode.github.io/malkavian-epk/assets/malkavian-band.jpg" data-i18n="photoDownload">Photo du groupe</a> ·
+          <a href="https://alexarncode.github.io/malkavian-epk/assets/malkavian-logo.png" data-i18n="wordmarkDownload">Logo original</a> ·
+          <a href="https://alexarncode.github.io/malkavian-epk/assets/malkavian-mark.png" data-i18n="markDownload">Emblème transparent</a> ·
+          <a data-resource="site" href="https://alexarncode.github.io/malkavian-epk/?lang=fr" data-i18n="websiteLink">EPK en ligne</a>
         </p>
       </footer>
     </main>
@@ -459,7 +527,9 @@
           mediaVideo3: "Vidéo 03",
           contactLabel: "Contact",
           contactLine: "Presse / booking :",
-          socialLine: "Réseaux officiels :"
+          socialLine: "Réseaux officiels :",
+          resourcesLabel: "Ressources :",
+          websiteLink: "EPK en ligne"
         },
         en: {
           pressKitTitle: "Press kit",
@@ -473,7 +543,9 @@
           mediaVideo3: "Video 03",
           contactLabel: "Contact",
           contactLine: "Press / booking:",
-          socialLine: "Official socials:"
+          socialLine: "Official socials:",
+          resourcesLabel: "Resources:",
+          websiteLink: "Online EPK"
         }
       };
 
@@ -482,9 +554,19 @@
       document.title = `Malkavian — ${pressKitTranslations[lang].pressKitTitle}`;
 
       for (const element of document.querySelectorAll("[data-i18n]")) {
-        element.textContent = pressKitTranslations[lang][element.dataset.i18n] ?? translations[lang][element.dataset.i18n];
+        const value = pressKitTranslations[lang][element.dataset.i18n] ?? translations[lang][element.dataset.i18n];
+        if (element.dataset.i18nAttribute) {
+          element.setAttribute(element.dataset.i18nAttribute, value);
+        } else {
+          element.textContent = value;
+        }
       }
 
+      document.querySelector(".press-translation").hidden = lang !== "en";
+      const siteUrl = "https://alexarncode.github.io/malkavian-epk/";
+      document.querySelector('[data-resource="site"]').href = `${siteUrl}?lang=${lang}`;
+      document.querySelector('[data-resource="pack"]').href = `${siteUrl}assets/malkavian-press-kit-${lang}.zip`;
+      document.querySelector('[data-resource="rider"]').href = `${siteUrl}${lang === "fr" ? "fiche-technique.html" : "technical-rider.html"}`;
       renderShows(document.querySelector(".shows-list"), lang);
       document.documentElement.dataset.pressKitReady = lang;
     </script>

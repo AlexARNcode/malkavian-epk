@@ -29,7 +29,7 @@ The HTML press kit uses the same list. On GitHub Pages, the PDF and ZIP download
 
 Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.
 
-The PDFs share the site's bio, concert list, booking email, social links and media links. Edit the bio and links in `script.js`, and concerts in `shows.js`. The PDF is a compact press kit, not a complete copy of every site section. The HTML fallback text in `index.html` and `press-kit.html` should also be updated when changing the French bio.
+The PDFs share the site's bio, concert list, press quotes and article links, booking email, social links and media links. Edit the bio, translations, press sources and links in `script.js`, and concerts in `shows.js`. The PDF also links to the site's downloadable resources. The HTML fallback text in `index.html` and `press-kit.html` should also be updated when changing the French bio.
 
 The GitHub Actions workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds compressed PDFs and ZIPs for every push to `main`, then deploys them together with the site. **One-time setup:** in the repository's Settings → Pages → Build and deployment, select **GitHub Actions** as the source after the workflow is on `main`. Until then, Pages publishes the files committed to `main` instead, so automatic regeneration is not active. The workflow does not commit its generated files back to the repository.
 

@@ -107,6 +107,14 @@ const socialLinks = {
 };
 const bookingEmail = "malkavian.booking@gmail.com";
 
+const coverageLinks = {
+  memento: { url: "https://www.memento-mori-webzine.fr/2025/03/24/malkavian-delusion/", source: "Memento Mori", date: "24.03.2025" },
+  mzor: { url: "https://mzor.fr/malkavian-delusion/", source: "MZOR", date: "10.09.2026" },
+  live: { url: "https://mzor.fr/malkavian-barbeuk-metal-fest-iv-live-report/", source: "MZOR · Barbeuk Metal Fest IV", date: "30.09.2026" },
+  coldCrash: { url: "https://www.memento-mori-webzine.fr/2025/03/22/live-report-malkavian-release-show/", source: "Memento Mori", date: "22.03.2025" },
+  interview: { url: "https://www.memento-mori-webzine.fr/2025/03/22/interview-malkavian/", source: "Memento Mori", date: "22.03.2025" }
+};
+
 const mediaLinks = {
   album: {
     page: "https://malkavian.bandcamp.com/album/delusion",
@@ -119,6 +127,20 @@ const mediaLinks = {
 
 for (const link of document.querySelectorAll("[data-social]")) {
   link.href = socialLinks[link.dataset.social];
+}
+for (const link of document.querySelectorAll("[data-coverage]")) {
+  link.href = coverageLinks[link.dataset.coverage].url;
+}
+for (const element of document.querySelectorAll("[data-coverage-source]")) {
+  const article = coverageLinks[element.dataset.coverageSource];
+  element.textContent = element.hasAttribute("data-coverage-with-date")
+    ? `${article.source} · ${article.date}`
+    : article.source;
+}
+for (const element of document.querySelectorAll("[data-coverage-date]")) {
+  const date = coverageLinks[element.dataset.coverageDate].date;
+  element.textContent = date;
+  element.dateTime = date.split(".").reverse().join("-");
 }
 for (const link of document.querySelectorAll("[data-booking-email]")) {
   link.href = `mailto:${bookingEmail}`;
