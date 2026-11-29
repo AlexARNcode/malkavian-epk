@@ -97,6 +97,42 @@ const translations = {
   }
 };
 
+const socialLinks = {
+  Instagram: "https://www.instagram.com/malkavian.band/",
+  Facebook: "https://www.facebook.com/Malkavianmetalfr",
+  YouTube: "https://www.youtube.com/@malkavianmetal",
+  Spotify: "https://open.spotify.com/intl-fr/artist/4CRfLbvnlKTI3XXEAn4TEm",
+  Bandcamp: "https://malkavian.bandcamp.com/",
+  Deezer: "https://www.deezer.com/artist/317608"
+};
+const bookingEmail = "malkavian.booking@gmail.com";
+
+const mediaLinks = {
+  album: {
+    page: "https://malkavian.bandcamp.com/album/delusion",
+    embed: "https://bandcamp.com/EmbeddedPlayer/album=1409007335/size=large/bgcol=11110f/linkcol=b25341/tracklist=true/artwork=small/"
+  },
+  video1: { page: "https://youtu.be/G0R7B3wc_5I", embed: "https://www.youtube-nocookie.com/embed/G0R7B3wc_5I" },
+  video2: { page: "https://youtu.be/ELs628sWFyY", embed: "https://www.youtube-nocookie.com/embed/ELs628sWFyY" },
+  video3: { page: "https://youtu.be/XVVZHQoTaXw?t=52", embed: "https://www.youtube-nocookie.com/embed/XVVZHQoTaXw?start=52" }
+};
+
+for (const link of document.querySelectorAll("[data-social]")) {
+  link.href = socialLinks[link.dataset.social];
+}
+for (const link of document.querySelectorAll("[data-booking-email]")) {
+  link.href = `mailto:${bookingEmail}`;
+  link.textContent = bookingEmail;
+}
+for (const element of document.querySelectorAll("[data-media]")) {
+  const media = mediaLinks[element.dataset.media];
+  if (element.tagName === "IFRAME") {
+    element.src = media.embed;
+  } else {
+    element.href = media.page;
+  }
+}
+
 const languageButtons = document.querySelectorAll("[data-language]");
 const translatableElements = document.querySelectorAll("[data-i18n]");
 const localizedDownloadElements = document.querySelectorAll("[data-download-language]");
@@ -141,5 +177,7 @@ for (const button of languageButtons) {
   });
 }
 
-const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
-setLanguage(Object.hasOwn(translations, requestedLanguage) ? requestedLanguage : "fr");
+if (document.querySelector(".show-list")) {
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  setLanguage(Object.hasOwn(translations, requestedLanguage) ? requestedLanguage : "fr");
+}

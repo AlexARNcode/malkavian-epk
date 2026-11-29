@@ -23,18 +23,22 @@ Edit [`shows.js`](shows.js) with a text editor or directly on GitHub. It contain
 
 Use the date format `YYYY-MM-DD`, keep double quotes around the text, and separate entries with commas. The site sorts shows from newest to oldest and displays past and future shows. An optional bilingual detail can be added as `"detail": { "fr": "Scène Altar", "en": "Altar Stage" }`; provide both languages. Save and commit the file to `main` to update the site on GitHub Pages; no AI or token is needed.
 
-The HTML press kit uses the same list. The downloadable PDFs and ZIPs are static: regenerate them with the command below and commit the updated files whenever the shows change.
+The HTML press kit uses the same list. On GitHub Pages, the PDF and ZIP downloads are regenerated automatically whenever `main` is deployed by the workflow below.
 
 ## Press-kit downloads
 
 Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.
 
-The press-kit PDFs include the bio, full concert list, and clickable Bandcamp/YouTube previews. To regenerate the PDFs and ZIP packs after updating the site:
+The PDFs share the site's bio, concert list, booking email, social links and media links. Edit the bio and links in `script.js`, and concerts in `shows.js`. The PDF is a compact press kit, not a complete copy of every site section. The HTML fallback text in `index.html` and `press-kit.html` should also be updated when changing the French bio.
+
+The GitHub Actions workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds compressed PDFs and ZIPs for every push to `main`, then deploys them together with the site. **One-time setup:** in the repository's Settings → Pages → Build and deployment, select **GitHub Actions** as the source after the workflow is on `main`. Until then, Pages publishes the files committed to `main` instead, so automatic regeneration is not active. The workflow does not commit its generated files back to the repository.
+
+To regenerate the PDFs and ZIP packs locally:
 
 ```sh
 sh scripts/build-press-kits.sh
 ```
 
-This requires Google Chrome or Chromium and the `zip` utility on your `PATH`. Set `CHROME` to the browser executable if it has a different name.
+This requires Google Chrome or Chromium, Ghostscript (`gs`), `pdfinfo` (Poppler), and `zip` on your `PATH`. Set `CHROME` to the browser executable if it has a different name. The build fails if a press-kit PDF exceeds 2,000,000 bytes or no longer fits on one page. Local generated files are not updated automatically; run the command before testing downloads locally.
 
-The technical rider is available in [French](fiche-technique.html) and [English](technical-rider.html); both are also linked from the EPK downloads section.
+The technical rider is available in [French](fiche-technique.html) and [English](technical-rider.html); both are also linked from the EPK downloads section. Its PDFs are maintained separately: after editing a rider, run `REBUILD_RIDERS=1 sh scripts/build-press-kits.sh`, check the output (including its fonts, which require internet access), and commit the updated rider PDFs.

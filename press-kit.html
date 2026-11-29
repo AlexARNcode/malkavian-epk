@@ -385,7 +385,7 @@
       <div class="columns">
         <section class="bio">
           <h2 data-i18n="bioHeading">Bio</h2>
-          <p data-i18n="aboutLead">Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.</p>
+          <p data-i18n="aboutLead">Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes et mélancoliques, toujours traversées par une violence froide.</p>
           <p data-i18n="aboutBio">Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.</p>
         </section>
 
@@ -398,28 +398,28 @@
       <section class="media-preview">
         <h2 data-i18n="mediaHeading">Écouter et regarder</h2>
         <div class="preview-grid">
-          <a class="media-card media-card--album" href="https://malkavian.bandcamp.com/album/delusion">
+          <a class="media-card media-card--album" data-media="album" href="https://malkavian.bandcamp.com/album/delusion">
             <span class="media-thumb">
               <img src="assets/delusion-cover.jpg" alt="">
               <span class="play-badge" aria-hidden="true"></span>
             </span>
             <span class="media-caption"><strong>DELUSION</strong><span>Bandcamp · Album</span></span>
           </a>
-          <a class="media-card" href="https://youtu.be/G0R7B3wc_5I">
+          <a class="media-card" data-media="video1" href="https://youtu.be/G0R7B3wc_5I">
             <span class="media-thumb">
               <img src="assets/malkavian-video-01.jpg" alt="">
               <span class="play-badge" aria-hidden="true"></span>
             </span>
             <span class="media-caption"><strong data-i18n="mediaVideo1">Vidéo 01</strong><span>YouTube</span></span>
           </a>
-          <a class="media-card" href="https://youtu.be/ELs628sWFyY">
+          <a class="media-card" data-media="video2" href="https://youtu.be/ELs628sWFyY">
             <span class="media-thumb">
               <img src="assets/malkavian-video-02.jpg" alt="">
               <span class="play-badge" aria-hidden="true"></span>
             </span>
             <span class="media-caption"><strong data-i18n="mediaVideo2">Vidéo 02</strong><span>YouTube</span></span>
           </a>
-          <a class="media-card" href="https://youtu.be/XVVZHQoTaXw?t=52">
+          <a class="media-card" data-media="video3" href="https://youtu.be/XVVZHQoTaXw?t=52">
             <span class="media-thumb">
               <img src="assets/malkavian-video-03.jpg" alt="">
               <span class="play-badge" aria-hidden="true"></span>
@@ -432,59 +432,61 @@
       <footer class="footer">
         <span class="footer-label" data-i18n="contactLabel">Contact</span>
         <p class="contact-note">
-          <span data-i18n="contactLine">Presse / booking : contact à ajouter</span><br>
-          <span data-i18n="socialLine">Réseaux officiels : Instagram, Facebook, YouTube, Spotify — liens à ajouter</span>
+          <span data-i18n="contactLine">Presse / booking :</span> <a data-booking-email href="mailto:malkavian.booking@gmail.com">malkavian.booking@gmail.com</a><br>
+          <span data-i18n="socialLine">Réseaux officiels :</span>
+          <a data-social="Instagram" href="https://www.instagram.com/malkavian.band/">Instagram</a>,
+          <a data-social="Facebook" href="https://www.facebook.com/Malkavianmetalfr">Facebook</a>,
+          <a data-social="YouTube" href="https://www.youtube.com/@malkavianmetal">YouTube</a>,
+          <a data-social="Spotify" href="https://open.spotify.com/intl-fr/artist/4CRfLbvnlKTI3XXEAn4TEm">Spotify</a>
         </p>
       </footer>
     </main>
 
     <script src="shows.js"></script>
     <script src="render-shows.js"></script>
+    <script src="script.js"></script>
     <script>
-      const translations = {
+      const pressKitTranslations = {
         fr: {
           pressKitTitle: "Dossier de presse",
           albumDetails: "Troisième album · 2025 · L’Ordalie Noire",
           pressKitLabel: "Dossier de presse",
           bioHeading: "Bio",
-          aboutLead: "Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.",
-          aboutBio: "Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.",
           showsHeading: "Shows",
           mediaHeading: "Écouter et regarder",
           mediaVideo1: "Vidéo 01",
           mediaVideo2: "Vidéo 02",
           mediaVideo3: "Vidéo 03",
           contactLabel: "Contact",
-          contactLine: "Presse / booking : contact à ajouter",
-          socialLine: "Réseaux officiels : Instagram, Facebook, YouTube, Spotify — liens à ajouter"
+          contactLine: "Presse / booking :",
+          socialLine: "Réseaux officiels :"
         },
         en: {
           pressKitTitle: "Press kit",
           albumDetails: "Third album · 2025 · L’Ordalie Noire",
           pressKitLabel: "Electronic press kit",
           bioHeading: "Bio",
-          aboutLead: "Malkavian's sound has evolved from intricate modern Thrash into a blend of Death and Black influences, while staying true to its Thrash and HxC roots. This evolution gives rise to an oppressive, mournful, and rage-filled sonic world.",
-          aboutBio: "Following The Worshipping Mass and Annihilating the Shades, two albums that took Malkavian to Hellfest in 2015 and 2018, the band played numerous shows and released the EP Splattering the Wall. Malkavian later reinvented themselves with DELUSION, their third album, released in 2025 via L’Ordalie Noire. Since then, the band has brought the album to the stage.",
           showsHeading: "Live dates",
           mediaHeading: "Listen & watch",
           mediaVideo1: "Video 01",
           mediaVideo2: "Video 02",
           mediaVideo3: "Video 03",
           contactLabel: "Contact",
-          contactLine: "Press / booking: contact details to add",
-          socialLine: "Official socials: Instagram, Facebook, YouTube, Spotify — links to add"
+          contactLine: "Press / booking:",
+          socialLine: "Official socials:"
         }
       };
 
       const lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
       document.documentElement.lang = lang;
-      document.title = `Malkavian — ${translations[lang].pressKitTitle}`;
+      document.title = `Malkavian — ${pressKitTranslations[lang].pressKitTitle}`;
 
       for (const element of document.querySelectorAll("[data-i18n]")) {
-        element.textContent = translations[lang][element.dataset.i18n];
+        element.textContent = pressKitTranslations[lang][element.dataset.i18n] ?? translations[lang][element.dataset.i18n];
       }
 
       renderShows(document.querySelector(".shows-list"), lang);
+      document.documentElement.dataset.pressKitReady = lang;
     </script>
   </body>
 </html>
