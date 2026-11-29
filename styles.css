@@ -348,6 +348,10 @@ a {
   border-top: 1px solid var(--red);
 }
 
+.coverage-quote--live {
+  grid-column: 1 / -1;
+}
+
 .coverage-quote blockquote {
   margin: 0 0 1rem;
   font-size: clamp(1.15rem, 1.8vw, 1.5rem);
