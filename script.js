@@ -15,6 +15,16 @@ const translations = {
     aboutHeading: "Bio",
     aboutLead: "Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.",
     aboutBio: "Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.",
+    coverageLabel: "Revue de presse",
+    coverageHeading: "Presse",
+    coverageQuoteMemento: "« 45 minutes d’émotions variées »",
+    coverageQuoteMzor: "« une identité basée sur l’impact »",
+    coverageTranslation: "",
+    coverageMore: "Voir les autres articles",
+    coverageColdCrash: "Live report · Release show, Cold Crash",
+    coverageAmarok: "Live report · Amarok Metal Fest",
+    coverageBarbeuk: "Live report · Barbeuk Metal Fest IV",
+    coverageInterview: "Interview · Romaric & Nicolas",
     mediaLabel: "02 / Média",
     mediaHeading: "Écouter et regarder",
     bandcampPlayerLabel: "Lecteur Bandcamp et liste des titres",
@@ -54,6 +64,16 @@ const translations = {
     aboutHeading: "Bio",
     aboutLead: "Malkavian's sound has evolved from intricate modern Thrash into a blend of Death and Black influences, while staying true to its Thrash and HxC roots. This evolution gives rise to an oppressive, mournful, and rage-filled sonic world.",
     aboutBio: "Following The Worshipping Mass and Annihilating the Shades, two albums that took Malkavian to Hellfest in 2015 and 2018, the band played numerous shows and released the EP Splattering the Wall. Malkavian later reinvented themselves with DELUSION, their third album, released in 2025 via L’Ordalie Noire. Since then, the band has brought the album to the stage.",
+    coverageLabel: "Press coverage",
+    coverageHeading: "Press",
+    coverageQuoteMemento: "“45 minutes of varied emotions”",
+    coverageQuoteMzor: "“an identity built on impact”",
+    coverageTranslation: "Excerpts translated from French.",
+    coverageMore: "See more articles",
+    coverageColdCrash: "Live report · Release show, Cold Crash",
+    coverageAmarok: "Live report · Amarok Metal Fest",
+    coverageBarbeuk: "Live report · Barbeuk Metal Fest IV",
+    coverageInterview: "Interview · Romaric & Nicolas",
     mediaLabel: "02 / Media",
     mediaHeading: "Listen & watch",
     bandcampPlayerLabel: "Bandcamp player and tracklist",
@@ -86,6 +106,7 @@ const localizedDownloadElements = document.querySelectorAll("[data-download-lang
 function setLanguage(language) {
   const copy = translations[language];
   document.documentElement.lang = language;
+  document.querySelector(".coverage-translation").hidden = language !== "en";
 
   for (const element of localizedDownloadElements) {
     element.hidden = element.dataset.downloadLanguage !== language;

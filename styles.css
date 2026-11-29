@@ -323,6 +323,99 @@ a {
   text-transform: uppercase;
 }
 
+.coverage-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 4rem;
+  padding-bottom: clamp(5.5rem, 10vw, 9.5rem);
+}
+
+.coverage-section .section-heading h2 {
+  font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.coverage-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.coverage-quote {
+  margin: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--red);
+}
+
+.coverage-quote blockquote {
+  margin: 0 0 1rem;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  line-height: 1.3;
+}
+
+.coverage-quote figcaption,
+.coverage-translation {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.coverage-quote figcaption a {
+  color: var(--paper);
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.2em;
+}
+
+.coverage-quote time {
+  display: block;
+}
+
+.coverage-translation {
+  margin: 1rem 0 0;
+}
+
+.coverage-more {
+  margin-top: 1.75rem;
+}
+
+.coverage-more summary {
+  width: fit-content;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.coverage-more summary:hover,
+.coverage-more a:hover {
+  color: var(--red);
+}
+
+.coverage-more ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-more a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.coverage-more a span:last-child {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+
 .media-section {
   padding: clamp(5.5rem, 10vw, 9rem) 0;
   background: var(--paper);
@@ -711,6 +804,12 @@ a {
     grid-template-columns: 1fr;
     gap: 2.5rem;
     padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .coverage-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
     padding-bottom: 5rem;
   }
 
