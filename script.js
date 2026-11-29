@@ -131,7 +131,15 @@ function setLanguage(language) {
 }
 
 for (const button of languageButtons) {
-  button.addEventListener("click", () => setLanguage(button.dataset.language));
+  button.addEventListener("click", () => {
+    const language = button.dataset.language;
+    setLanguage(language);
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", language);
+    window.history.replaceState(window.history.state, "", url);
+  });
 }
 
-setLanguage("fr");
+const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+setLanguage(Object.hasOwn(translations, requestedLanguage) ? requestedLanguage : "fr");

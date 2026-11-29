@@ -1,7 +1,7 @@
 # Malkavian EPK
 
 A static, single-page electronic press kit for Malkavian, a death/thrash metal band.
-The page opens in French by default; use the **FR / EN** switch in the sticky top bar to change languages.
+The page opens in French by default; use the **FR / EN** switch in the sticky top bar to change languages. Share `?lang=en` or `?lang=fr` at the end of the page URL to open directly in that language. Choosing a language updates the URL so it can be copied and shared.
 
 ## Preview locally
 
