@@ -22,14 +22,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: browser-actions/setup-chrome@v1
-        id: chrome
       - name: Install PDF tools
         run: sudo apt-get update && sudo apt-get install -y ghostscript poppler-utils zip
       - name: Generate PDF and ZIP downloads
         run: sh scripts/build-press-kits.sh
-        env:
-          CHROME: ${{ steps.chrome.outputs.chrome-path }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
