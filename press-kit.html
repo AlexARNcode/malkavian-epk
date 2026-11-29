@@ -29,7 +29,7 @@
       html,
       body {
         width: 210mm;
-        height: 297mm;
+        min-height: 297mm;
         margin: 0;
       }
 
@@ -50,10 +50,9 @@
       .sheet {
         display: flex;
         width: 210mm;
-        height: 297mm;
+        min-height: 297mm;
         flex-direction: column;
         padding: 0 10mm 7mm;
-        overflow: hidden;
         background: var(--ink);
       }
 
@@ -179,8 +178,8 @@
 
       .columns {
         display: grid;
-        min-height: 0;
-        flex: 0 0 143mm;
+        min-height: 143mm;
+        flex: 0 0 auto;
         grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
         gap: 8mm;
         padding-top: 6mm;
@@ -209,10 +208,11 @@
       }
 
       .show-row {
+        break-inside: avoid;
         display: grid;
         grid-template-columns: 28mm minmax(0, 1fr);
         gap: 1mm 2mm;
-        padding: 1.15mm 0;
+        padding: 0.6mm 0;
         border-top: 0.25mm solid var(--rule);
         font-size: 7.1pt;
         line-height: 1.15;
@@ -391,24 +391,7 @@
 
         <section class="shows">
           <h2 data-i18n="showsHeading">Shows</h2>
-          <ul class="shows-list">
-            <li class="show-row"><time class="show-date" datetime="2026-11-26" data-show-date>26 nov. 2026</time><span class="show-name">AK Shelter</span><span class="show-place">Nantes</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-11-25" data-show-date>25 nov. 2026</time><span class="show-name">Brewklyn</span><span class="show-place">Rennes</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-11-24" data-show-date>24 nov. 2026</time><span class="show-name">Pitdog</span><span class="show-place">Lorient</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-10-23" data-show-date>23 oct. 2026</time><span class="show-name">Destrock Fest</span><span class="show-place">Brest (Guilers)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-09-22" data-show-date>22 sept. 2026</time><span class="show-name">Omega Sound Fest</span><span class="show-place">Angers (Mûrs-Érigné)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-08-21" data-show-date>21 août 2026</time><span class="show-name">Barbeuk Metal Fest</span><span class="show-place">Nantes (Orée d’Anjou)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-02-27" data-show-date>27 févr. 2026</time><span class="show-name">Destrock Winter Fest</span><span class="show-place">Brest</span></li>
-            <li class="show-row"><time class="show-date" datetime="2026-02-20" data-show-date>20 févr. 2026</time><span class="show-name">Amarok Metal Fest</span><span class="show-place">Nantes (Gétigné)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2025-09-19" data-show-date>19 sept. 2025</time><span class="show-name">Omega Fest Warmup</span><span class="show-place">Nantes</span></li>
-            <li class="show-row"><time class="show-date" datetime="2025-02-18" data-show-date>18 févr. 2025</time><span class="show-name">Cold Crash</span><span class="show-place">Nantes (Rezé) · <span data-i18n="coldCrashRelease">Release party</span></span></li>
-            <li class="show-row"><time class="show-date" datetime="2024-09-17" data-show-date>17 sept. 2024</time><span class="show-name">Muscadeath</span><span class="show-place">Nantes (Vallet)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2024-04-16" data-show-date>16 avr. 2024</time><span class="show-name">Dropkick</span><span class="show-place">Orléans</span></li>
-            <li class="show-row"><time class="show-date" datetime="2023-10-15" data-show-date>15 oct. 2023</time><span class="show-name">Forest in Blood</span><span class="show-place">Nantes (Le Ferrailleur)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2022-12-14" data-show-date>14 déc. 2022</time><span class="show-name">Nantes Metal Fest</span><span class="show-place">Nantes (Le Ferrailleur)</span></li>
-            <li class="show-row"><time class="show-date" datetime="2018-06-13" data-show-date>13 juin 2018</time><span class="show-name">Hellfest</span><span class="show-place">Nantes (Clisson) · <span data-i18n="altarStage">Scène Altar</span></span></li>
-            <li class="show-row"><time class="show-date" datetime="2011-08-12" data-show-date>12 août 2011</time><span class="show-name">Motocultor</span><span class="show-place">Vannes (Saint-Nolff)</span></li>
-          </ul>
+          <ul class="shows-list"><li>Impossible de charger les concerts.</li></ul>
         </section>
       </div>
 
@@ -455,6 +438,8 @@
       </footer>
     </main>
 
+    <script src="shows.js"></script>
+    <script src="render-shows.js"></script>
     <script>
       const translations = {
         fr: {
@@ -465,8 +450,6 @@
           aboutLead: "Le style de Malkavian a muté du Thrash moderne alambiqué vers un mélange de Death et de teintes Black, sans renier ses racines Thrash et HxC. Cette mutation donne naissance à un univers aux atmosphères pesantes, tristes et enragées.",
           aboutBio: "Après deux albums — The Worshipping Mass et Annihilating the Shades — qui lui ont ouvert les portes du Hellfest en 2015 et 2018, de nombreux concerts et l’EP Splattering the Wall, Malkavian s’est réinventé avec DELUSION, son troisième album, paru en 2025 chez L’Ordalie Noire. Depuis sa sortie, le groupe a porté ce nouvel opus sur scène.",
           showsHeading: "Shows",
-          coldCrashRelease: "Release party",
-          altarStage: "Scène Altar",
           mediaHeading: "Écouter et regarder",
           mediaVideo1: "Vidéo 01",
           mediaVideo2: "Vidéo 02",
@@ -483,8 +466,6 @@
           aboutLead: "Malkavian's sound has evolved from intricate modern Thrash into a blend of Death and Black influences, while staying true to its Thrash and HxC roots. This evolution gives rise to an oppressive, mournful, and rage-filled sonic world.",
           aboutBio: "Following The Worshipping Mass and Annihilating the Shades, two albums that took Malkavian to Hellfest in 2015 and 2018, the band played numerous shows and released the EP Splattering the Wall. Malkavian later reinvented themselves with DELUSION, their third album, released in 2025 via L’Ordalie Noire. Since then, the band has brought the album to the stage.",
           showsHeading: "Live dates",
-          coldCrashRelease: "Album release show",
-          altarStage: "Altar Stage",
           mediaHeading: "Listen & watch",
           mediaVideo1: "Video 01",
           mediaVideo2: "Video 02",
@@ -503,15 +484,7 @@
         element.textContent = translations[lang][element.dataset.i18n];
       }
 
-      for (const element of document.querySelectorAll("[data-show-date]")) {
-        const date = new Date(`${element.dateTime}T00:00:00Z`);
-        element.textContent = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-US", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-          timeZone: "UTC"
-        }).format(date);
-      }
+      renderShows(document.querySelector(".shows-list"), lang);
     </script>
   </body>
 </html>

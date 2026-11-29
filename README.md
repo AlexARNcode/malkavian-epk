@@ -13,6 +13,18 @@ python3 -m http.server 8000
 
 Then open [http://localhost:8000](http://localhost:8000). The site has no build step or external dependencies. Google Fonts and the embedded YouTube and Bandcamp players require an internet connection; the supplied images and language toggle are local.
 
+## How to update shows
+
+Edit [`shows.js`](shows.js) with a text editor or directly on GitHub. It contains a single list in JSON format, wrapped in `const shows =` and `;` so it also works when generating PDFs locally. Add, change, or remove entries in the list:
+
+```js
+{ "date": "2027-05-21", "name": "Festival name", "place": "City" }
+```
+
+Use the date format `YYYY-MM-DD`, keep double quotes around the text, and separate entries with commas. The site sorts shows from newest to oldest and displays past and future shows. An optional bilingual detail can be added as `"detail": { "fr": "Scène Altar", "en": "Altar Stage" }`; provide both languages. Save and commit the file to `main` to update the site on GitHub Pages; no AI or token is needed.
+
+The HTML press kit uses the same list. The downloadable PDFs and ZIPs are static: regenerate them with the command below and commit the updated files whenever the shows change.
+
 ## Press-kit downloads
 
 Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.

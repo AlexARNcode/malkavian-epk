@@ -23,8 +23,6 @@ const translations = {
     videoTitle3: "Vidéo Malkavian 3 — à partir de 0:52",
     showsLabel: "03 / Sur scène",
     showsHeading: "Shows",
-    coldCrashRelease: "Release party",
-    altarStage: "Scène Altar",
     downloadsLabel: "04 / Ressources",
     downloadsHeading: "Télécharger",
     downloadPacksHeading: "Pack complet (ZIP)",
@@ -64,8 +62,6 @@ const translations = {
     videoTitle3: "Malkavian video 3 — starts at 0:52",
     showsLabel: "03 / On stage",
     showsHeading: "Live dates",
-    coldCrashRelease: "Album release show",
-    altarStage: "Altar Stage",
     downloadsLabel: "04 / Resources",
     downloadsHeading: "Downloads",
     downloadPacksHeading: "Complete pack (ZIP)",
@@ -108,15 +104,7 @@ function setLanguage(language) {
     }
   }
 
-  for (const element of document.querySelectorAll("[data-show-date]")) {
-    const date = new Date(`${element.dateTime}T00:00:00Z`);
-    element.textContent = new Intl.DateTimeFormat(language === "fr" ? "fr-FR" : "en-US", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      timeZone: "UTC"
-    }).format(date);
-  }
+  renderShows(document.querySelector(".show-list"), language);
 
   for (const button of languageButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
