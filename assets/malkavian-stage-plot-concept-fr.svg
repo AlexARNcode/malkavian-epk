@@ -25,6 +25,13 @@
       .icon { fill: #171715; }
       .accent { fill: #b25341; }
     </style>
+    <g id="vocal-mic">
+      <g transform="rotate(-35 0 -7)">
+        <circle cx="0" cy="-23" r="6" class="mic-head"/>
+        <path d="M-4-18L-3-7H3L4-18Z" class="mic-head"/>
+      </g>
+      <path d="M0-7V17M-8 17H8M0 17l7 7" class="mic-line"/>
+    </g>
   </defs>
   <rect width="1200" height="660" fill="#fff"/>
   <text x="54" y="46" class="title">MALKAVIAN</text>
@@ -96,19 +103,20 @@
     <text x="196" y="481" class="role" text-anchor="middle">GUITARE 1</text>
     <text x="196" y="509" class="name" text-anchor="middle">NICOLAS</text>
     <g transform="translate(292 500)">
-      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
-      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+      <use href="#vocal-mic"/>
     </g>
   </g>
   <g>
     <rect x="352" y="398" width="236" height="132" rx="5" class="station"/>
     <circle cx="470" cy="435" r="22" class="icon"/>
-    <path d="M470 422v25m-8-23a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <g transform="translate(470 435) rotate(-35)" fill="#fff">
+      <circle cy="-9" r="5"/>
+      <path d="M-3.5-5L-2.5 10H2.5L3.5-5Z"/>
+    </g>
     <text x="470" y="481" class="role" text-anchor="middle">CHANT</text>
     <text x="470" y="509" class="name" text-anchor="middle">ROMARIC</text>
     <g transform="translate(566 500)">
-      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
-      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+      <use href="#vocal-mic"/>
     </g>
   </g>
   <g>
@@ -125,8 +133,7 @@
     <text x="1018" y="481" class="role" text-anchor="middle">GUITARE 2</text>
     <text x="1018" y="509" class="name" text-anchor="middle">ALEXANDRE</text>
     <g transform="translate(1110 500)">
-      <rect x="-5" y="-27" width="10" height="16" rx="5" class="mic-head"/>
-      <path d="M-9-12a9 9 0 0 0 18 0M0-3v20M-8 17h16M0 17l7 7" class="mic-line"/>
+      <use href="#vocal-mic"/>
     </g>
   </g>
 

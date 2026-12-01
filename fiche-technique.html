@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MALKAVIAN — Fiche technique</title>
+  <title>MALKAVIAN — Fiche technique &amp; rider d’accueil</title>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
@@ -282,8 +282,9 @@
     .member-table td:first-child,
     .member-table td:nth-child(2) { font-weight: 700; }
 
-    .input-table td:first-child { width: 43mm; }
-    .input-table td:nth-child(2) { width: 28mm; }
+    .input-table td:first-child { width: 10mm; }
+    .input-table td:nth-child(2) { width: 43mm; }
+    .input-table td:nth-child(3) { width: 28mm; }
 
     .microset-table td:first-child { width: 14mm; }
 
@@ -326,6 +327,9 @@
         box-shadow: none;
       }
       .brand-logo { filter: brightness(0); }
+      .input-heading,
+      .input-intro { break-after: avoid; }
+      .input-heading { padding-top: 10mm; }
       .subtitle,
       h3,
       .note,
@@ -366,10 +370,10 @@
   <main>
     <header>
       <div class="brand">
-        <h1>Malkavian — Fiche technique</h1>
+        <h1>Malkavian — Fiche technique &amp; rider d’accueil</h1>
         <img class="brand-logo" src="assets/malkavian-logo-2026.png" alt="Malkavian">
         <div class="brand-name-fallback">MALKAVIAN</div>
-        <div class="subtitle">Fiche technique / Tech rider</div>
+        <div class="subtitle">Fiche technique &amp; rider d’accueil</div>
       </div>
     </header>
 
@@ -501,28 +505,29 @@
       </tbody>
     </table>
 
-    <h2>Input list</h2>
+    <h2 class="input-heading">Input list</h2>
+    <p class="input-intro">Les numéros servent de repères et n’imposent pas d’affectation des canaux sur la console.</p>
     <table class="input-table">
       <thead>
-        <tr><th>Source</th><th>Micro / DI</th><th>Prises supplémentaires</th></tr>
+        <tr><th>N°</th><th>Source</th><th>Micro / DI</th><th>Prises supplémentaires</th></tr>
       </thead>
       <tbody>
-        <tr><td>Kick out</td><td>Beta 52</td><td rowspan="7">Batterie : samples + PC</td></tr>
-        <tr><td>Snare top</td><td>Beta 57</td></tr>
-        <tr><td>Snare bottom</td><td>Beta 57</td></tr>
-        <tr><td>Hi-hat</td><td>SM81</td></tr>
-        <tr><td>Floor tom</td><td>E904</td></tr>
-        <tr><td>Mid tom</td><td>E904</td></tr>
-        <tr><td>Hi tom</td><td>E904</td></tr>
-        <tr><td>Overhead left</td><td>SM81</td><td rowspan="2"></td></tr>
-        <tr><td>Overhead right</td><td>SM81</td></tr>
-        <tr><td>Basse DI</td><td>DI</td><td rowspan="2">Basse : pedalboard</td></tr>
-        <tr><td>Basse ampli</td><td>MD421</td></tr>
-        <tr><td>Ampli guitare jardin — Nicolas</td><td>E906</td><td rowspan="2">Guitare cour : pedalboard<br>Guitare jardin : pedalboard</td></tr>
-        <tr><td>Ampli guitare cour — Alexandre</td><td>E906</td></tr>
-        <tr><td>Backing jardin — Nicolas</td><td>SM58</td><td></td></tr>
-        <tr><td>Backing cour — Alexandre</td><td>SM58</td><td></td></tr>
-        <tr><td>Chant lead — Romaric</td><td>E935</td><td>Chant lead : pédale de reverb</td></tr>
+        <tr><td>1</td><td>Kick out</td><td>Beta 52</td><td rowspan="7">Batterie : samples + PC</td></tr>
+        <tr><td>2</td><td>Snare top</td><td>Beta 57</td></tr>
+        <tr><td>3</td><td>Snare bottom</td><td>Beta 57</td></tr>
+        <tr><td>4</td><td>Hi-hat</td><td>SM81</td></tr>
+        <tr><td>5</td><td>Floor tom</td><td>E904</td></tr>
+        <tr><td>6</td><td>Mid tom</td><td>E904</td></tr>
+        <tr><td>7</td><td>Hi tom</td><td>E904</td></tr>
+        <tr><td>8</td><td>Overhead left</td><td>SM81</td><td rowspan="2"></td></tr>
+        <tr><td>9</td><td>Overhead right</td><td>SM81</td></tr>
+        <tr><td>10</td><td>Basse DI</td><td>DI</td><td rowspan="2">Basse : pedalboard</td></tr>
+        <tr><td>11</td><td>Basse ampli</td><td>MD421</td></tr>
+        <tr><td>12</td><td>Ampli guitare jardin — Nicolas</td><td>E906</td><td rowspan="2">Guitare cour : pedalboard<br>Guitare jardin : pedalboard</td></tr>
+        <tr><td>13</td><td>Ampli guitare cour — Alexandre</td><td>E906</td></tr>
+        <tr><td>14</td><td>Backing jardin — Nicolas</td><td>SM58</td><td></td></tr>
+        <tr><td>15</td><td>Backing cour — Alexandre</td><td>SM58</td><td></td></tr>
+        <tr><td>16</td><td>Chant lead — Romaric</td><td>E935</td><td>Chant lead : pédale de reverb</td></tr>
       </tbody>
     </table>
 

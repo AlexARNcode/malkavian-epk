@@ -43,4 +43,4 @@ sh scripts/build-press-kits.sh
 
 This requires Google Chrome or Chromium, Ghostscript (`gs`), `pdfinfo` (Poppler), and `zip` on your `PATH`. Set `CHROME` to the browser executable if it has a different name. The build fails if a press-kit PDF exceeds 2,000,000 bytes or no longer fits on one page. Local generated files are not updated automatically; run the command before testing downloads locally.
 
-The technical rider is available in [French](fiche-technique.html) and [English](technical-rider.html); both are also linked from the EPK downloads section. Its PDFs are maintained separately: after editing a rider, run `REBUILD_RIDERS=1 sh scripts/build-press-kits.sh`, check the output (including its fonts, which require internet access), and commit the updated rider PDFs.
+The technical and hospitality rider is available in [French](fiche-technique.html) and [English](technical-rider.html); both are also linked from the EPK downloads section. Its PDFs are maintained separately: after editing a rider, run `REBUILD_RIDERS=1 sh scripts/build-press-kits.sh`, check the output (including its fonts, which require internet access), and commit the updated rider PDFs.
