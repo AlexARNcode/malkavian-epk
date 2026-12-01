@@ -3,7 +3,6 @@ const shows = [
   { "date": "2026-11-26", "name": "AK Shelter", "place": "Nantes" },
   { "date": "2026-11-25", "name": "Brewklyn", "place": "Rennes" },
   { "date": "2026-11-24", "name": "Pitdog", "place": "Lorient" },
-  { "date": "2026-10-23", "name": "Destrock Fest", "place": "Brest (Guilers)" },
   { "date": "2026-08-21", "name": "Barbeuk Metal Fest", "place": "Nantes (Orée d’Anjou)" },
   { "date": "2026-02-20", "name": "Amarok Metal Fest", "place": "Nantes (Gétigné)" },
   { "date": "2025-02-18", "name": "Cold Crash", "place": "Nantes (Rezé)", "detail": { "fr": "Release party", "en": "Album release show" } },
