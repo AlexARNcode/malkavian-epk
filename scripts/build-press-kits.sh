@@ -76,5 +76,9 @@ for language in fr en; do
     "$root/assets/malkavian-technical-rider-$language.pdf" \
     "$root/assets/malkavian-band.jpg" \
     "$root/assets/malkavian-logo.png" \
-    "$root/assets/malkavian-mark.png"
+    "$root/assets/malkavian-logo-2026.png" \
+    "$root/assets/malkavian-logo-black-transparent-shadow.png" \
+    "$root/assets/malkavian-logo-black-transparent.png" \
+    "$root/assets/malkavian-mark.png" \
+    "$root/assets/malkavian-mark-black.png"
 done

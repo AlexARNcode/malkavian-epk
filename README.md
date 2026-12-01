@@ -27,7 +27,7 @@ The HTML press kit uses the same list. On GitHub Pages, the PDF and ZIP download
 
 ## Press-kit downloads
 
-Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, and both logos. The rider pages are also available from the EPK.
+Download a complete French or English ZIP pack from the **Downloads** section. Each pack contains its matching press-kit PDF and technical-rider PDF, the band photo, all four transparent wordmark variants and the white and black band emblems. The black transparent visuals are derived from the corresponding white transparent versions. The rider pages are also available from the EPK.
 
 The PDFs share the site's bio, concert list, press quotes and article links, booking email, social links and media links. Edit the bio, translations, press sources and links in `script.js`, and concerts in `shows.js`. The PDF also links to the site's downloadable resources. The HTML fallback text in `index.html` and `press-kit.html` should also be updated when changing the French bio.
 

@@ -143,8 +143,10 @@ a {
 .hero {
   position: relative;
   display: grid;
-  min-height: min(810px, 100vh);
-  min-height: min(810px, 100svh);
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: min(810px, 100vh);
+  max-height: min(810px, 100svh);
   align-items: end;
   overflow: hidden;
   background: #222;
@@ -159,7 +161,7 @@ a {
 }
 
 .hero-photo {
-  background: url("assets/malkavian-band.jpg") center top / cover fixed no-repeat;
+  background: url("assets/malkavian-band.jpg") center top / cover no-repeat;
   filter: grayscale(1);
 }
 
@@ -596,6 +598,17 @@ a {
   margin-bottom: 0.6rem;
 }
 
+.download-subheading {
+  margin: 1.5rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 400;
+}
+
+.asset-links .download-subheading + a {
+  border-top: 1px solid var(--line);
+}
+
 .asset-links a {
   display: flex;
   justify-content: space-between;
@@ -769,7 +782,8 @@ a {
   }
 
   .hero {
-    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
     display: flex;
     flex-direction: column;
   }
