@@ -516,6 +516,12 @@ a {
   min-width: 0;
 }
 
+.shows-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .show-list {
   margin: 0;
   padding: 0;
