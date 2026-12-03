@@ -161,14 +161,14 @@ a {
 }
 
 .hero-photo {
-  background: url("assets/malkavian-band.jpg") center top / cover no-repeat;
+  background: url("assets/malkavian-band.png") center top / cover no-repeat;
   filter: grayscale(1);
 }
 
 .hero-shade {
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.16) 76%),
-    linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, transparent 68%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.08) 76%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, transparent 68%);
 }
 
 .hero-content {
@@ -176,7 +176,7 @@ a {
   z-index: 1;
   width: min(1100px, 90%);
   justify-self: center;
-  padding: 0 0 8.5rem;
+  padding: 0 0 1.75rem;
   text-align: center;
 }
 

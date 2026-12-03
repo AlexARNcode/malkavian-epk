@@ -74,7 +74,7 @@ for language in fr en; do
   zip -j -q "$root/assets/malkavian-press-kit-$language.zip" \
     "$root/assets/malkavian-press-kit-$language.pdf" \
     "$root/assets/malkavian-technical-rider-$language.pdf" \
-    "$root/assets/malkavian-band.jpg" \
+    "$root/assets/malkavian-band.png" \
     "$root/assets/malkavian-logo.png" \
     "$root/assets/malkavian-logo-2026.png" \
     "$root/assets/malkavian-logo-black-transparent-shadow.png" \
